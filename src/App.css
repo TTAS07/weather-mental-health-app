@@ -1,0 +1,778 @@
+/* Base styles - Define color variables for consistent theming throughout the app */
+:root {
+  --primary-bg: #2c3e50; /* Dark blue background color */
+  --text-light: #ffffff; /* White text for dark backgrounds */
+  --text-dark: #2c3e50; /* Dark text for light backgrounds */
+  --accent-color: #3498db; /* Blue accent color for highlights and buttons */
+}
+
+/* Main app container - Ensures the app takes up the full viewport height */
+.app {
+  min-height: 100vh; /* Minimum height of 100% of viewport height */
+  width: 100%; /* Full width of the viewport */
+  background-color: var(--primary-bg); /* Use the dark blue background */
+  color: var(--text-light); /* Use white text on dark background */
+}
+
+/* Header styles - Contains navigation and user controls */
+header {
+  display: flex; /* Use flexbox for layout */
+  justify-content: space-between; /* Space items at opposite ends */
+  padding: 1rem; /* Add padding around header content */
+}
+
+/* Icon styles for menu and user icons */
+.menu-icon,
+.user-icon {
+  font-size: 1.5rem; /* Set icon size */
+  cursor: pointer; /* Show pointer cursor on hover */
+}
+
+/* Main content container styles */
+main {
+  padding: 1rem; /* Add padding around main content */
+  text-align: center; /* Center-align text content */
+  width: 100%; /* Take up full width */
+  max-width: 100%; /* Prevent overflow */
+  box-sizing: border-box; /* Include padding in width calculation */
+}
+
+/* Main heading styles */
+h1 {
+  font-size: 2.5rem; /* Large font size for main heading */
+  margin-bottom: 0.5rem; /* Add space below heading */
+}
+
+/* Weather description text styles */
+.weather-description {
+  text-transform: capitalize; /* Capitalize first letter of each word */
+  margin-bottom: 2rem; /* Add space below description */
+}
+
+/* City input container styles */
+.city-input-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.city-input-container h1 {
+  cursor: pointer;
+  position: relative;
+}
+
+.city-input-container h1:hover {
+  color: var(--accent-color);
+}
+
+.city-input-container h1:hover::after {
+  content: "✍️";
+  font-size: 1rem;
+  position: absolute;
+  top: 0;
+  right: -25px;
+}
+
+.city-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--text-light);
+  color: var(--text-light);
+  font-size: 1.2rem;
+  text-align: center;
+  padding: 0.3rem;
+  margin-bottom: 0.5rem;
+  width: 150px;
+}
+
+.city-input.invalid-city {
+  border-bottom: 2px solid #e74c3c;
+  color: #e74c3c;
+}
+
+.city-input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 0.8rem;
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Temperature display styles */
+.temperature {
+  font-size: 5rem; /* Very large font for temperature */
+  display: flex; /* Use flexbox for layout */
+  justify-content: center; /* Center items horizontally */
+  align-items: center; /* Center items vertically */
+  gap: 1rem; /* Add space between temperature and icon */
+}
+
+/* Weather icon styles */
+.weather-icon {
+  font-size: 4rem; /* Large size for weather icons */
+}
+
+/* Large variant of weather icon */
+.weather-icon.large {
+  font-size: 6rem; /* Extra large size for featured weather icons */
+}
+
+/* Weather details container */
+.weather-details {
+  display: flex; /* Use flexbox for layout */
+  justify-content: center; /* Center items horizontally */
+  gap: 2rem; /* Add space between items */
+  margin: 1rem 0; /* Add vertical margin */
+}
+
+/* Hourly forecast section styles */
+.hourly-forecast {
+  margin: 2rem 0; /* Add vertical margin */
+}
+
+/* Section header with title and action button */
+.section-header {
+  display: flex; /* Use flexbox for layout */
+  justify-content: space-between; /* Place items at opposite ends */
+  align-items: center; /* Center items vertically */
+  margin-bottom: 1rem; /* Add space below header */
+}
+
+/* Forecast list containers */
+.forecast-list,
+.daily-forecast-list {
+  display: flex; /* Use flexbox for layout */
+  justify-content: space-between; /* Distribute items evenly */
+  overflow-x: auto; /* Allow horizontal scrolling if needed */
+  padding: 1rem; /* Add padding inside container */
+  background: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+  border-radius: 1rem; /* Rounded corners */
+  width: 100%; /* Take up full width */
+  box-sizing: border-box; /* Include padding in width calculation */
+}
+
+/* Individual forecast item styles */
+.forecast-item {
+  display: flex; /* Use flexbox for layout */
+  flex-direction: column; /* Stack items vertically */
+  align-items: center; /* Center items horizontally */
+  gap: 0.5rem; /* Add space between items */
+}
+
+/* Mental health section styles */
+.mental-health {
+  margin: 2rem 0; /* Add vertical margin */
+}
+
+/* Grid layout for mental health check items */
+.checks-grid {
+  display: grid; /* Use CSS grid for layout */
+  grid-template-columns: repeat(5, 1fr); /* 5 equal columns */
+  gap: 1rem; /* Add space between grid items */
+  margin-top: 1rem; /* Add space above grid */
+}
+
+/* Individual mental health check item styles */
+.check-item {
+  display: flex; /* Use flexbox for layout */
+  flex-direction: column; /* Stack items vertically */
+  align-items: center; /* Center items horizontally */
+  gap: 0.5rem; /* Add space between items */
+  padding: 1rem; /* Add padding inside item */
+  background: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+  border-radius: 1rem; /* Rounded corners */
+  cursor: pointer; /* Show pointer cursor on hover */
+}
+
+/* Mental health check icon styles */
+.check-icon {
+  font-size: 1.5rem; /* Set icon size */
+}
+
+/* Calendar events section styles */
+.calendar-events {
+  margin: 2rem 0; /* Add vertical margin */
+}
+
+/* Calendar events list container */
+.events-list {
+  background: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+  border-radius: 1rem; /* Rounded corners */
+  padding: 1rem; /* Add padding inside container */
+}
+
+/* Individual calendar event item styles */
+.event-item {
+  display: flex; /* Use flexbox for layout */
+  justify-content: space-between; /* Place items at opposite ends */
+  padding: 0.5rem; /* Add padding inside item */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Light bottom border */
+}
+
+/* Detail view specific header styles */
+.detail-view header {
+  padding: 1rem; /* Add padding inside header */
+}
+
+/* Forecast section */
+.hourly-forecast {
+  margin: 2rem 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.forecast-list,
+.daily-forecast-list {
+  display: flex;
+  justify-content: space-between;
+  overflow-x: auto;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.forecast-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Mental health section */
+.mental-health {
+  margin: 2rem 0;
+}
+
+.checks-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.check-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.check-icon {
+  font-size: 1.5rem;
+}
+
+/* Calendar section */
+.calendar-events {
+  margin: 2rem 0;
+}
+
+.events-list {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Detail view specific styles */
+.detail-view header {
+  padding: 1rem;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.weather-header {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.schedule-section,
+.recommendations,
+.calendar-section {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+/* Extended forecast section */
+.extended-forecast {
+  margin: 2rem 0;
+}
+
+.daily-forecast-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4rem;
+}
+
+.temp-range {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.min-temp {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9em;
+}
+
+/* Mental health tips section */
+.mental-health-tips {
+  margin: 2rem 0;
+}
+
+.tips-list {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.tip-item {
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tip-item:last-child {
+  border-bottom: none;
+}
+
+.no-events {
+  padding: 1rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+/* Enhanced responsive design */
+@media (max-width: 1024px) {
+  .checks-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .daily-forecast-list {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .temperature {
+    font-size: 4rem;
+  }
+
+  .weather-icon {
+    font-size: 3rem;
+  }
+
+  .weather-icon.large {
+    font-size: 4.5rem;
+  }
+
+  .checks-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .calendar-event-card {
+    padding: 12px;
+  }
+
+  .forecast-list,
+  .daily-forecast-list {
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .temperature {
+    font-size: 3.5rem;
+  }
+
+  .weather-icon {
+    font-size: 2.5rem;
+  }
+
+  .weather-icon.large {
+    font-size: 3.5rem;
+  }
+
+  .checks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .forecast-list,
+  .daily-forecast-list {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .forecast-item,
+  .daily-forecast-item {
+    min-width: 3.5rem;
+  }
+
+  .section-header h2,
+  section h2 {
+    font-size: 1.2rem;
+  }
+
+  .calendar-event-card h3 {
+    font-size: 1rem;
+  }
+
+  .event-time {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .temperature {
+    font-size: 3rem;
+  }
+
+  .weather-details {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .checks-grid {
+    gap: 0.5rem;
+  }
+
+  .check-item {
+    padding: 0.75rem;
+  }
+
+  .check-icon {
+    font-size: 1.25rem;
+  }
+}
+
+.menu-container {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--primary-bg);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  min-width: 200px;
+  margin-top: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.dropdown-menu button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.calendar-page {
+  min-height: 100vh;
+  background-color: var(--primary-bg);
+  color: var(--text-light);
+}
+
+.calendar-page header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+}
+
+.calendar-page h1 {
+  margin: 0 auto;
+  font-size: 1.8rem;
+}
+
+.calendar-events-list {
+  margin-top: 1.5rem;
+}
+
+.calendar-event-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  color: var(--text-light);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.calendar-event-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.event-time {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.category-tag {
+  background-color: var(--accent-color);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.no-events {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+/* Loading screen styles */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: var(--primary-bg);
+  color: var(--text-light);
+}
+
+.loading-animation {
+  margin-bottom: 2rem;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.loading-icon {
+  font-size: 5rem;
+  color: var(--accent-color);
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+}
+
+/* Error screen styles */
+.error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 2rem;
+  text-align: center;
+}
+
+.error p {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.error button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+section {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.calendar-events,
+.mental-health,
+.hourly-forecast,
+.extended-forecast,
+.mental-health-tips,
+.schedule-section,
+.recommendations,
+.calendar-section {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Fade-in animation for sections */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered animations for sections */
+main section {
+  animation: fadeIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+main section:nth-child(1) {
+  animation-delay: 0.1s;
+}
+main section:nth-child(2) {
+  animation-delay: 0.2s;
+}
+main section:nth-child(3) {
+  animation-delay: 0.3s;
+}
+main section:nth-child(4) {
+  animation-delay: 0.4s;
+}
+main section:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+/* Hover effects for interactive elements */
+.check-item,
+.forecast-item,
+.event-item,
+.calendar-item,
+.daily-forecast-item {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+}
+
+.check-item:hover,
+.forecast-item:hover,
+.event-item:hover,
+.calendar-item:hover,
+.daily-forecast-item:hover {
+  transform: translateY(-3px);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+/* Button hover animations */
+button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: -100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: all 0.5s ease;
+}
+
+button:hover::after {
+  left: 100%;
+}
+
+/* Weather icon animations */
+.weather-icon {
+  transition: transform 0.3s ease;
+}
+
+.weather-icon:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Pulse animation for important data */
+@keyframes gentlePulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.temperature > span {
+  animation: gentlePulse 3s infinite ease-in-out;
+}
